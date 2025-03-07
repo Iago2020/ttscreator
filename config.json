@@ -1,0 +1,49 @@
+{
+    "output_path": "./output",
+    "save_step": 4,
+    "print_step": 1,
+    "checkpoint": true,
+    "audio": {
+        "num_mels": 80,
+        "num_freq": 1025,
+        "sampling_rate": 22050,
+        "filter_length": 1024,
+        "hop_length": 256,
+        "win_length": 1024,
+        "mel_fmin": 0.0,
+        "mel_fmax": 8000.0
+    },
+    "text": {
+        "text_cleaners": ["portuguese_cleaners"]
+    },
+    "model": "tacotron2",
+    "model_params": {
+        "attention_dim": 256,
+        "embedding_dim": 512,
+        "gate_threshold": 0.5,
+        "encoder_lstm_units": 1024,
+        "decoder_lstm_units": 1024,
+        "prenet_layers": [256, 256],
+        "max_decoder_steps": 1000
+    },
+     "training": {
+        "batch_size": 32,
+        "learning_rate": 0.002,
+        "epochs": 1000,
+        "checkpoint_interval": 50,
+         "restore_path": "/Users/iagosilva/PycharmProjects/tts_creator/output/run-March-06-2025_08+20PM-0000000/checkpoint_948.pth"
+    },
+    "vocoder": {
+        "type": "griffin_lim",
+        "params": {}
+    },
+    "datasets": [
+        {
+            "path": "/Users/iagosilva/PycharmProjects/tts_creator/dataset",
+            "meta_file_train": "/Users/iagosilva/PycharmProjects/tts_creator/data_tts_converted.txt",
+            "meta_file_val": "/Users/iagosilva/PycharmProjects/tts_creator/data_tts_converted.txt",
+            "name": "Deiveleonardo",
+            "formatter": "ljspeech"
+        }
+    ]
+}
