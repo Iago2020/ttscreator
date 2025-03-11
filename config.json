@@ -1,6 +1,7 @@
 {
     "output_path": "./output",
-    "save_step": 4,
+    "save_step": 10,
+    "max_checkpoints": 10,
     "print_step": 1,
     "checkpoint": true,
     "audio": {
@@ -26,12 +27,11 @@
         "prenet_layers": [256, 256],
         "max_decoder_steps": 1000
     },
-     "training": {
+    "training": {
         "batch_size": 32,
         "learning_rate": 0.002,
         "epochs": 1000,
-        "checkpoint_interval": 50,
-         "restore_path": "/Users/iagosilva/PycharmProjects/tts_creator/output/run-March-06-2025_08+20PM-0000000/checkpoint_948.pth"
+        "checkpoint_interval": 50
     },
     "vocoder": {
         "type": "griffin_lim",
@@ -39,9 +39,9 @@
     },
     "datasets": [
         {
-            "path": "/Users/iagosilva/PycharmProjects/tts_creator/dataset",
-            "meta_file_train": "/Users/iagosilva/PycharmProjects/tts_creator/data_tts_converted.txt",
-            "meta_file_val": "/Users/iagosilva/PycharmProjects/tts_creator/data_tts_converted.txt",
+            "path": "dataset",
+            "meta_file_train": "data_tts_converted.txt",
+            "meta_file_val": "data_tts_converted.txt",
             "name": "Deiveleonardo",
             "formatter": "ljspeech"
         }
